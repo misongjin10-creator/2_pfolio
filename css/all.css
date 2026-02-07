@@ -1,0 +1,20 @@
+/* Google Fonts: 부드러운 느낌의 Noto Sans KR */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9fbfd; /* 밝고 깨끗한 배경색 */
+    overflow-x: hidden;
+}
+
+ul, li { list-style: none; }
+a { text-decoration: none; color: inherit; }
+em { font-style: normal; color: #4a90e2; font-weight: bold; } /* 포인트 컬러 */

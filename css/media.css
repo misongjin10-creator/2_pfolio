@@ -1,0 +1,257 @@
+/* --- Media Query --- */
+
+@media (max-width: 1200px) {
+  .nav-menu {
+    gap: 30px; /* 원래대로 복귀 */
+  }
+}
+
+/* Tablet (1024px) */
+@media (max-width: 1024px) {
+    .container { max-width: 100%; }
+    .banner h1 { font-size: 2.2rem; }
+    /* 태블릿 */
+    .text-wrap h1 {
+        font-size: 3.5rem;
+    }
+    .promo-item {
+        width: 260px; /* 카드 크기 축소 */
+        height: 380px;
+    }
+
+    /* 공지사항 글씨 크기 조절 */
+    .notice-box h3 { font-size: 30px; }
+    .notice-list li a span:not(.cat):not(.date) { font-size: 18px; }
+    .menu-item { font-size: 20px; }
+}
+
+    .notice-wrap {
+        flex-direction: column; /* 세로 배치 */
+    }
+    
+    .notice-left, .notice-right {
+        flex: none;
+        width: 100%;
+    }
+    
+    .quick-menu {
+        height: 250px; /* 세로 배치 시 적절한 높이 부여 */
+        margin-top: 20px;
+    }
+    .footer-wrap {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 40px;
+    }
+    .footer-right {
+        text-align: center;
+    }
+    .footer-links {
+        justify-content: center;
+    }
+}
+@media (max-width: 991px) {
+    .notice-wrap {
+        flex-direction: column;
+    }
+    .quick-menu {
+        height: 400px;
+    }
+}
+
+/* Smartphone & iPhone 15 (768px) */
+@media (max-width: 768px) {
+   /* --- [cont1] 하단 흰색 영역 복구 --- */
+    .cont1 {
+        padding-bottom: 100px !important; /* 아래쪽 흰 여백 강제 확보 */
+        background: #fff !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* --- [cont2] 카드 크게 한 장씩 나열 --- */
+    .cont2 {
+        height: auto !important;
+        padding: 120px 0 !important; /* cont1과의 경계를 위한 상단 여백 */
+        background-color: #7a8ba3 !important;
+        display: block !important;
+    }
+
+    .cont2 .container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 60px !important; /* 카드 사이 간격 시원하게 */
+    }
+
+    /* 카드를 한 장 한 장 크게 만들기 */
+    .cont2 article, .cont2 .item {
+        position: relative !important; /* 겹침 해제 */
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        
+        /* 카드 사이즈 대폭 확대 */
+        width: 90% !important; 
+        max-width: 450px; /* 너무 퍼지지 않게 최대치 설정 */
+        background: rgba(255, 255, 255, 0.15) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 40px; /* 더 둥글고 부드럽게 */
+        padding: 60px 30px !important; /* 내부 여백도 큼직하게 */
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 숫자(01, 02...)를 카드 상단에 큼직하게 배치 */
+    .cont2 .item em, .cont2 .num {
+        position: relative !important;
+        display: block !important;
+        font-size: 5rem !important; /* 숫자를 아주 크게 */
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.2) !important;
+        margin-bottom: -20px; /* 제목과 살짝 겹치게 멋을 냄 */
+        line-height: 1;
+    }
+
+    /* 제목 글씨 키우기 */
+    .cont2 h3 {
+        font-size: 2.5rem !important;
+        color: #fff !important;
+        margin-bottom: 20px !important;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    /* 설명글 가독성 향상 */
+    .cont2 p {
+        font-size: 1.4rem !important;
+        color: #e0e6ed !important;
+        line-height: 1.7;
+        word-break: keep-all; /* 단어 단위 줄바꿈 */
+    }
+
+    /* --- [cont3] 로봇 슬라이더 최적화 --- */
+    .cont3 {
+        padding: 50px 0;
+        overflow: hidden;
+    }
+
+    /* 5장이 다 보이면 너무 작으므로, 가로 스크롤이 가능하게 변경 */
+    .left-focus-slider, 
+    .slider-row { 
+        display: flex !important;
+        flex-direction: row !important; /* 세로로 변하지 않게 고정 */
+        flex-wrap: nowrap !important;   /* 줄바꿈 방지 */
+        overflow-x: auto;               /* 옆으로 밀어서 보기 가능 */
+        padding: 20px;
+        gap: 15px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .robot-img { 
+        flex: 0 0 200px !important; /* 모바일에서 보기 적당한 너비 고정 */
+        height: 280px !important; 
+        opacity: 1; /* 모바일은 가독성을 위해 불투명도 조절 */
+    }
+
+    .robot-img.active {
+        flex: 0 0 200px !important; /* 모바일은 확장보다 균일한 크기 추천 */
+        height: 320px !important;
+        transform: scale(1.05);
+    }
+
+    /* 태그 글씨 크기 조절 */
+    .focus-tag {
+        font-size: 18px !important;
+        bottom: 20px;
+        left: 20px;
+    }
+    /* --- [cont4] 전체 레이아웃 --- */
+    .cont4 {
+        padding: 60px 20px !important;
+    }
+
+    .notice-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 40px; /* 공지사항과 퀵메뉴 사이 간격 */
+    }
+
+    /* --- 공지사항 박스 (크기 축소 및 정돈) --- */
+    .notice-box {
+        padding: 30px 20px !important; /* 내부 여백 줄임 */
+        border-radius: 20px !important;
+    }
+
+    .notice-box h3 {
+        font-size: 1.8rem !important; /* 제목 크기 적정화 */
+        margin-bottom: 25px !important;
+    }
+
+    .notice-list li a {
+        padding: 15px 0 !important; /* 리스트 간격 축소 */
+    }
+
+    .notice-list .cat, 
+    .notice-list span:not(.cat):not(.date) {
+        font-size: 1.1rem !important; /* 본문 글씨 크기 조정 */
+    }
+
+    .notice-list .date {
+        font-size: 0.9rem !important;
+    }
+
+   @media (max-width: 768px) {
+    /* --- 퀵 메뉴 (Hover 시에도 색상 유지) --- */
+    .quick-menu {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+        height: auto !important;
+    }
+
+    .menu-item {
+        width: 100% !important;
+        height: 75px !important;
+        font-size: 1.4rem !important;
+        font-weight: 800 !important;
+        
+        /* 1. 흰색 대신 포인트 컬러 배경 적용 */
+        background: #4a90e2 !important; /* 선명한 블루로 변경 */
+        color: #ffffff !important;      /* 글자색은 흰색으로 대비 */
+        
+        border-radius: 18px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        
+        /* 2. 입체감을 위한 그림자 강화 */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+        border: none !important;
+        transition: all 0.3s ease;
+        margin-bottom: 5px;
+    }
+
+    /* hover 시 색상 변화를 막기 위해 기존 설정을 덮어씌움 */
+    .menu-item:hover {
+        background: #4a90e2 !important; 
+        color: #ffffff !important;
+        transform: translateY(-3px); /* 위로 살짝 들리는 효과로 '클릭 가능' 암시 */
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    /* 모바일 터치 시에는 색이 변하는 게 사용자 경험상 좋으므로 active만 남겨둡니다 */
+    .menu-item:active {
+        transform: translateY(0);
+        background: #357abd !important; /* 클릭 순간만 살짝 진해짐 */
+    }
+
+    
+}
+}
+
+/* Small Device (380px) */
+@media (max-width: 380px) {
+    .banner h1 { font-size: 1.4rem; }
+    .header h1 em, .header h1 strong { font-size: 1.2rem; }
+}

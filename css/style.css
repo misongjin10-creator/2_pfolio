@@ -1,0 +1,779 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap");
+
+/* Reset & Layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  background-color: #92a6c0;
+  color: #333;
+  line-height: 1.6;
+}
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.ir_so {
+  overflow: hidden;
+  position: absolute;
+  width: 0;
+  height: 0;
+  line-height: 0;
+  text-indent: -9999px;
+}
+
+/* Header */
+#header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 1000;
+  border-bottom: 1px solid #e1e9f1;
+}
+.header {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header h1 em {
+  color: #4a90e2;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+.header h1 strong {
+  font-size: 1.6rem;
+}
+.nav-menu {
+  display: flex;
+  gap: 55px;
+  margin-right: 20px;
+}
+.nav-menu a {
+  padding: 10px 15px; /* 상하 10px, 좌우 15px 여백 추가 */
+  display: block; /* 패딩이 잘 적용되도록 설정 */
+  font-size: 1.05rem; /* 폰트도 살짝 키우면 더 시원해 보입니다 */
+  letter-spacing: -0.02em; /* 자간을 살짝 좁히면 고급스러워요 */
+}
+
+.nav-menu a:hover {
+  color: #4a90e2;
+  transition: 0.3s;
+}
+/* 메인 메뉴 위치 설정 */
+.nav-menu > li {
+  position: relative; /* 서브메뉴 기준점 */
+  float: left;
+}
+
+/* 서브메뉴 기본 상태 (숨김) */
+.sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%; /* 메인 메뉴 바로 아래 */
+  left: 0;
+  width: 200px;
+  background: rgba(255, 255, 255, 0.5); /* 반투명 화이트 */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0 0 10px 10px;
+  padding: 10px 0;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.sub-menu li a {
+  display: block;
+  padding: 12px 20px;
+  color: #444;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+/* 서브메뉴 마우스 오버 시 효과 */
+.sub-menu li a:hover {
+  background: #4a90e2; /* 스틸 블루 포인트 */
+  color: #fff;
+  padding-left: 25px; /* 살짝 오른쪽으로 밀리는 효과 */
+}
+
+/* 메인 메뉴에 마우스 올리면 서브메뉴 표시 */
+.nav-menu > li:hover .sub-menu {
+  display: block;
+}
+
+/* Hamburger */
+.ham {
+  display: none;
+  width: 30px;
+  height: 30px;
+  position: relative;
+}
+.ham span,
+.ham span::before,
+.ham span::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #333;
+  position: absolute;
+  transition: 0.3s;
+}
+.ham span {
+  top: 50%;
+  margin-top: -1.5px;
+}
+.ham span::before {
+  top: -8px;
+}
+.ham span::after {
+  bottom: -8px;
+}
+
+/* Banner */
+/* 배너 기본 설정 */
+.banner {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background-color: #000; /* 이미지 로딩 전 검은 배경 */
+}
+
+.container, .row {
+    height: 100%;
+}
+
+/* 슬라이드 공통 스타일 */
+.slide {
+   display: none; /* 기본 숨김 */
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    
+    /* 중앙 정렬 핵심 */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+}
+
+/* 활성화된 슬라이드만 보이게 */
+.slide.active {
+    display: flex !important;
+    z-index: 1;
+   
+}
+
+/* 배경 이미지 설정 (이미지 경로를 넣어주세요) */
+.bg1 { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('../images/ban_1.png'); }
+.bg2 { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('../images/ban_2.png'); }
+.bg3 { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('../images/ban_3.png'); }
+
+/* 폰트 크기 대폭 키우기 */
+.slide h1 {
+    font-size: 4.5rem; /* 약 72px */
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.slide p {
+    font-size: 1.8rem;
+    color: #fff;
+}
+/* 텍스트 스타일 (이미지 위에서 잘 보이도록) */
+.text-wrap {
+    z-index: 10;
+    position: relative;
+}
+
+/* 폰트 크기 및 스타일 */
+.text-wrap h1 {
+    font-size: 4.5rem;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+.text-wrap h1 em {
+    font-style: normal;
+    color: #58a6ff; /* 푸른색 강조 */
+}
+
+
+/* Contents */
+/*cont1*
+/* 레이아웃 기본 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.row {
+    width: 100%;
+}
+
+/* 섹션 설정 */
+.cont1 {
+    padding: 80px 0;
+    background: #7a8ba3; /* 시안의 차분한 블루 그레이 */
+    overflow: hidden;
+}
+
+/* 슬라이더 컨테이너 */
+.slider1 {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden; /* 중요: 이 부분이 없으면 오른쪽 공백이 노출됩니다 */
+}
+/* 슬라이드 크기 계산 방식 변경 */
+.slider1 .swiper-slide {
+    box-sizing: border-box; /* 패딩과 보더가 너비에 포함되도록 설정 */
+}
+
+/* 카드 아이템 - 블러 제거 버전 */
+.promo-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    filter: none !important; /* 블러 효과 완전 제거 */
+    transform: none !important; /* 크기 확대 제거 */
+    opacity: 1 !important;
+}
+
+.promo-item img {
+    width: 100%;
+    height: 320px; /* 4장 노출 시 적당한 세로 높이 */
+    object-fit: cover;
+    display: block;
+}
+
+
+
+
+
+/* cont2 */
+/* cont2 섹션 전체 */
+.cont2 {
+  padding: 100px 0;
+  background: #7a8ba3; /* 전체 배경색 유지 */
+}
+
+.cont2 .row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* 1. 부모 카드 컨테이너 */
+.ad-card {
+  flex: 1;
+  height: 320px; /* 글자가 커졌으므로 높이를 조금 늘렸습니다 */
+  perspective: 1000px;
+  cursor: pointer;
+  background: transparent; /* 배경은 side에서 처리하므로 투명하게 */
+}
+
+/* 2. 회전하는 내부 박스 */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* 호버 시 뒤집힘 */
+.ad-card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* 3. 앞면과 뒷면 공통 스타일 */
+.side {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 30px; /* 더 둥글고 세련되게 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 
+              0 10px 15px rgba(0, 0, 0, 0.05);
+  /* [추가] 호버 시 그림자가 더 부드럽게 변하도록 트랜지션 */
+  transition: box-shadow 0.4s ease;
+}
+/* 마우스 올렸을 때(hover) 그림자 변화 */
+.ad-card:hover .side {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* 1. 부모 카드 컨테이너 (여기는 깔끔하게 유지) */
+.ad-card {
+  flex: 1;
+  height: 320px;
+  perspective: 1000px;
+  cursor: pointer;
+  background: transparent; 
+}
+/* 4. 앞면 스타일: 화이트 제거 + 블루 그라데이션 + 글자 확대 */
+.front {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
+  backdrop-filter: blur(15px); /* 유리 효과 */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 2;
+}
+
+/* 숫자 디자인: 아주 크게 강조 */
+.front span {
+  display: block;
+  font-size: 60px; /* 18px -> 60px 대폭 확대 */
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.4); /* 배경과 섞이는 은은한 흰색 */
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+/* 제목 디자인: 크고 굵게 */
+.front p {
+  font-size: 28px; /* 기존보다 크게 확대 */
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  word-break: keep-all; /* 단어 단위 줄바꿈 */
+  line-height: 1.3;
+}
+
+/* 5. 뒷면 스타일: 이미지와 버튼 효과 */
+.back {
+  transform: rotateY(180deg);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  /* [추가] 뒷면 자체가 안으로 쑥 들어간 느낌을 주는 내부 그림자 */
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+  transition: all 0.5s ease;
+}
+/* [추가] 뒷면 이미지의 입체감을 위한 테두리 글로우 효과 */
+.ad-card:hover .back {
+  border: 2px solid rgba(130, 210, 255, 0.5); /* 은은한 하늘색 테두리 */
+  box-shadow: 0 0 30px rgba(130, 210, 255, 0.4), /* 바깥 글로우 */
+              inset 0 0 20px rgba(0, 0, 0, 0.6);   /* 안쪽 깊이감 */
+}
+
+/* 뒷면 이미지 위 어두운 필터 */
+.back::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  /* [수정] 중앙은 밝고 외곽은 어두운 그라데이션으로 입체감 극대화 */
+  background: radial-gradient(circle, rgba(45, 55, 72, 0.2) 0%, rgba(20, 30, 48, 0.7) 100%);
+  z-index: 1;
+}
+
+/* 뒷면 텍스트를 버튼 형태로 */
+.back p {
+  position: relative;
+  z-index: 2;
+  font-size: 22px; /* 살짝 키움 */
+  font-weight: 600;
+  color: #fff;
+  padding: 14px 35px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px); /* 버튼도 유리 느낌 */
+  /* [추가] 버튼이 떠 있는 느낌을 주는 그림자 */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+.back p:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* Cont3 배경: 은색-회색 그라데이션 */
+
+
+/*cont3 */
+.cont3 {
+    width: 100%;
+    background: #7a8ba3;
+    padding: 100px 0;
+    overflow: hidden; /* 공백 제거 */
+}
+
+/* ★ 상단 섹션과 왼쪽 선을 맞추는 핵심 */
+.cont3 .container {
+    width: 100%;
+    max-width: 1200px; /* 기존 작업하신 상단 container와 똑같은 숫자로 수정하세요 */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.slider-row {
+    display: flex;
+    justify-content: flex-start; /* 왼쪽부터 차례대로 */
+    align-items: flex-end;
+    gap: 15px;
+    width: 100%;
+}
+
+.robot-img {
+    flex: 1; /* 5장이 가로를 꽉 채우게 함 */
+    height: 350px;
+    border-radius: 25px;
+    overflow: hidden;
+    cursor: pointer;
+    /* 부드러운 움직임을 위한 트랜지션 (핵심) */
+    transition: all 0.7s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+.robot-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+/* [클릭 시 활성화] */
+.robot-img.active {
+    flex: 3; /* 주인공 카드만 3배로 넓어짐 */
+    height: 480px;
+}
+
+.robot-img.active img {
+    filter: grayscale(0%);
+}
+
+/* cont4 */
+.cont4 {
+    padding: 100px 0;
+    background: #7a8ba3;
+}
+
+/* 래퍼 설정: 왼쪽 6 : 오른쪽 4 비율 */
+.notice-wrap {
+    display: flex;
+    gap: 40px;
+    align-items: stretch; /* 높이를 동일하게 맞춤 */
+}
+
+.notice-left {
+    flex: 1.6; /* 공지사항 영역이 더 넓게 */
+}
+
+.notice-right {
+    flex: 1; /* 퀵 메뉴 영역 */
+}
+
+/* --- 공지사항 박스 스타일 --- */
+.notice-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 60px; /* 내부 여백 증가 */
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.notice-box h3 {
+    font-size: 40px; /* 제목 글씨 대폭 확대 */
+    font-weight: 900;
+    margin-bottom: 50px;
+    color: #111;
+    border-bottom: 3px solid #7a8ba3;
+    padding-bottom: 20px;
+}
+.notice-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 15px; /* 클릭 영역 및 여백 확대 */
+    font-size: 26px;
+    text-decoration: none;
+    color: #333;
+    transition: 0.3s;
+}
+
+.notice-list {
+    list-style: none;
+    padding: 0;
+}
+
+.notice-list li {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+
+.notice-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5px;
+    text-decoration: none;
+    color: #444;
+    transition: 0.3s;
+}
+.notice-list li a span:not(.cat):not(.date) {
+    font-size: 26px !important; /* 제목을 가장 크게 (26px) */
+    font-weight: 700;
+    color: #222;
+}
+.notice-list li a:hover {
+    padding-left: 15px;
+    background: rgba(122, 139, 163, 0.05);
+}
+
+.notice-list .cat {
+   font-size: 23px !important; /* 중요도 높임 */
+    min-width: 120px; /* 카테고리 영역 확보 */
+    display: inline-block;
+}
+
+.notice-list .date {
+    font-size: 20px !important; /* 날짜도 20px로 확대 */
+    font-family: 'Montserrat', sans-serif;
+    color: #777;
+}
+/* 호버 시 제목 색상 변화로 강조 */
+.notice-list li a:hover span:not(.cat):not(.date) {
+    color: #4a90e2;
+}
+
+/* --- 퀵 메뉴(오른쪽) 스타일 --- */
+.quick-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2열 배치 */
+    grid-template-rows: 1fr 1fr;    /* 2행 배치 */
+    gap: 25px;
+    height: 100%;
+}
+
+.menu-item {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #222;
+    font-weight: 800;
+    font-size: 24px; /* 18px -> 24px 대폭 확대 */
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* 퀵 메뉴 호버 효과 */
+.menu-item:hover {
+    background: #4a90e2;
+    color: #fff;
+    transform: scale(1.05); /* 위로 이동 대신 크기 확대 효과 */
+}
+
+
+/* cont5 */
+.cont5 {
+    padding: 120px 0;
+    background: #7a8ba3; /* 전체 배경톤 유지 */
+}
+
+.type-wrap {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.robot-type {
+    flex: 1;
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden; /* 상단 바 곡선 적용을 위해 필요 */
+    position: relative;
+    padding-bottom: 50px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    text-align: center;
+}
+
+/* 상단 포인트 컬러 바 */
+.card-top { height: 12px; width: 100%; }
+.bar-blue { background: #4a90e2; }
+.bar-purple { background: #a461d1; }
+.bar-green { background: #47b486; }
+
+/* 이미지 영역: 원형 배경으로 깨끗하게 처리 */
+.type-img {
+    width: 200px;
+    height: 200px;
+    margin: 40px auto 30px;
+    background: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee;
+    overflow: hidden;
+}
+
+.type-img img {
+    width: 75%; /* 이미지 깨짐 방지를 위해 원형 박스보다 약간 작게 */
+    height: auto;
+    object-fit: contain;
+    /* 고해상도 렌더링 설정 */
+    image-rendering: -webkit-optimize-contrast; 
+    transition: transform 0.5s ease;
+}
+
+/* 텍스트 영역 */
+.robot-type h4 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.sub-lineup {
+    font-size: 19px;
+    color: #666;
+    font-weight: 500;
+    opacity: 0.4; /* 평소에는 흐리게 */
+    transition: all 0.3s ease;
+}
+
+/* --- 호버 효과 --- */
+.robot-type:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+.robot-type:hover .type-img img {
+    transform: scale(1.15) rotate(3deg); /* 살짝 커지며 회전 */
+}
+
+.robot-type:hover .sub-lineup {
+    opacity: 1;
+    color: #4a90e2; /* 호버 시 강조색으로 변경 */
+    font-weight: 700;
+}
+
+/* Footer */
+.footer {
+  background: #2c2c2c; /* 짙은 회색 */
+  color: #bbb;
+  padding: 60px 0;
+  margin-top: 80px; /* 공지사항 영역과의 간격 */
+}
+
+.footer-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.footer-left .footer-logo {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+.footer-left .footer-logo span {
+  color: #4a90e2;
+} /* 포인트 컬러 */
+
+.footer-left address {
+  font-style: normal;
+  line-height: 1.8;
+  font-size: 0.9rem;
+}
+
+.copyright {
+  margin-top: 25px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* SNS 아이콘 및 링크 */
+.footer-right {
+  text-align: right;
+}
+
+.footer-sns {
+  margin-bottom: 20px;
+}
+
+.sns-icon {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  background: #444;
+  color: #fff;
+  text-align: center;
+  line-height: 35px;
+  border-radius: 50%;
+  margin-left: 10px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: 0.3s;
+}
+
+.sns-icon:hover {
+  background: #4a90e2;
+  transform: translateY(-3px);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 0;
+}
+
+.footer-links a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
